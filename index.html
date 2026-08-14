@@ -1,0 +1,5030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>MoonAnime</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#070812;
+    --bg2:#0d1020;
+    --card:#111526;
+    --card2:#171c31;
+    --text:#ffffff;
+    --muted:#9da4bd;
+    --primary:#8b5cf6;
+    --primary2:#a855f7;
+    --danger:#ef4444;
+    --success:#22c55e;
+    --border:rgba(255,255,255,.08);
+}
+
+body{
+    background:linear-gradient(135deg,#05060c,#0b0d19,#080a14);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    min-height:100vh;
+}
+
+button,
+input,
+textarea,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(7,8,18,.92);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    max-width:1250px;
+    margin:auto;
+    padding:14px 18px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:900;
+    color:#fff;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:var(--primary2);
+}
+
+.nav-links{
+    display:flex;
+    gap:8px;
+    margin-left:auto;
+}
+
+.nav-links button{
+    border:0;
+    background:transparent;
+    color:#c7cada;
+    padding:9px 12px;
+    border-radius:8px;
+}
+
+.nav-links button:hover,
+.nav-links button.active{
+    color:#fff;
+    background:rgba(139,92,246,.15);
+}
+
+.search-box{
+    display:flex;
+    align-items:center;
+    background:#111426;
+    border:1px solid var(--border);
+    border-radius:9px;
+    overflow:hidden;
+}
+
+.search-box input{
+    width:180px;
+    padding:9px 11px;
+    background:transparent;
+    color:white;
+    border:0;
+    outline:0;
+}
+
+.search-box button{
+    background:var(--primary);
+    color:white;
+    border:0;
+    padding:9px 12px;
+}
+
+/* MAIN */
+
+main{
+    max-width:1250px;
+    margin:auto;
+    padding:25px 18px 80px;
+}
+
+.hero{
+    min-height:390px;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    padding:40px;
+    margin-bottom:35px;
+    background:
+        linear-gradient(90deg,rgba(5,6,14,.98),rgba(5,6,14,.65),rgba(5,6,14,.15)),
+        url("https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1500&q=80")
+        center/cover;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    color:#c4c8d8;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.btn{
+    border:0;
+    border-radius:9px;
+    padding:11px 17px;
+    color:white;
+    background:var(--primary);
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+    filter:brightness(1.12);
+}
+
+.btn.secondary{
+    background:#242941;
+}
+
+.btn.danger{
+    background:var(--danger);
+}
+
+.btn.success{
+    background:var(--success);
+    color:#061108;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:25px 0 15px;
+}
+
+.section-title h2{
+    font-size:22px;
+}
+
+/* GRID */
+
+.anime-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:18px;
+}
+
+.anime-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+    transition:.2s;
+    cursor:pointer;
+}
+
+.anime-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(139,92,246,.45);
+}
+
+.poster{
+    width:100%;
+    height:245px;
+    object-fit:cover;
+    display:block;
+    background:#191d2c;
+}
+
+.anime-card-body{
+    padding:12px;
+}
+
+.anime-card h3{
+    font-size:15px;
+    margin-bottom:7px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.meta{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* DETAILS */
+
+.details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px;
+}
+
+.details-top{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    gap:25px;
+}
+
+.details-poster{
+    width:100%;
+    height:330px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.details h1{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.description{
+    color:#b8bdd0;
+    line-height:1.7;
+    margin:15px 0;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:10px 0;
+}
+
+.tag{
+    background:#20253a;
+    padding:6px 10px;
+    border-radius:20px;
+    color:#c9cce0;
+    font-size:12px;
+}
+
+/* SEASONS */
+
+.season{
+    margin-top:25px;
+}
+
+.season-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--card2);
+    padding:14px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.episodes{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:10px;
+    margin-top:10px;
+}
+
+.episode{
+    background:#0e1220;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:13px;
+    cursor:pointer;
+}
+
+.episode:hover{
+    border-color:var(--primary);
+}
+
+.episode-number{
+    color:#a78bfa;
+    font-weight:bold;
+}
+
+.episode-title{
+    margin-top:4px;
+    font-size:14px;
+}
+
+/* PLAYER */
+
+.player-box{
+    background:#000;
+    border-radius:14px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.player-box video{
+    width:100%;
+    max-height:650px;
+    display:block;
+}
+
+.player-info{
+    background:var(--card);
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:0 0 14px 14px;
+}
+
+.player-nav{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+/* COMMENTS */
+
+.comments{
+    margin-top:25px;
+}
+
+.comment-form{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.comment-form input{
+    flex:1;
+}
+
+.comment{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:13px;
+    margin-bottom:10px;
+}
+
+.comment strong{
+    color:#c4b5fd;
+}
+
+.comment small{
+    color:var(--muted);
+    display:block;
+    margin-top:5px;
+}
+/* ADMIN */
+
+.admin-layout{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    gap:20px;
+}
+
+.admin-menu{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:12px;
+    height:max-content;
+}
+
+.admin-menu button{
+    width:100%;
+    text-align:left;
+    border:0;
+    background:transparent;
+    color:#b9bfd3;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:5px;
+}
+
+.admin-menu button:hover,
+.admin-menu button.active{
+    background:rgba(139,92,246,.16);
+    color:white;
+}
+
+.admin-content{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    color:#c8ccdc;
+    font-size:13px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    background:#0b0e19;
+    border:1px solid var(--border);
+    color:white;
+    padding:11px;
+    border-radius:8px;
+    outline:0;
+}
+
+textarea{
+    resize:vertical;
+    min-height:100px;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:var(--primary);
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    padding:11px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+    font-size:13px;
+}
+
+th{
+    color:#c4b5fd;
+}
+
+.actions{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+}
+
+.actions button{
+    padding:7px 9px;
+    border:0;
+    border-radius:6px;
+    color:white;
+    background:#282e45;
+}
+
+.actions .delete{
+    background:#8f2525;
+}
+
+/* LOGIN */
+
+.login{
+    max-width:420px;
+    margin:60px auto;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:25px;
+}
+
+.login h2{
+    margin-bottom:20px;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    z-index:2000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.modal-box{
+    width:min(600px,100%);
+    max-height:90vh;
+    overflow:auto;
+    background:#111526;
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+}
+
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.close{
+    background:#272d43;
+    color:white;
+    border:0;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    background:#191e31;
+    border:1px solid var(--border);
+    padding:13px 17px;
+    border-radius:9px;
+    z-index:5000;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    padding:50px 20px;
+    color:var(--muted);
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:25px;
+    color:#747b91;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+    .navbar{
+        flex-wrap:wrap;
+    }
+
+    .nav-links{
+        order:3;
+        width:100%;
+        overflow-x:auto;
+    }
+
+    .search-box{
+        margin-left:auto;
+    }
+
+    .hero{
+        min-height:330px;
+        padding:25px;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .details-top{
+        grid-template-columns:1fr;
+    }
+
+    .details-poster{
+        max-width:230px;
+    }
+
+    .admin-layout{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+}
+
+@media(max-width:500px){
+
+    .search-box input{
+        width:120px;
+    }
+
+    .anime-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .poster{
+        height:220px;
+    }
+
+    .hero{
+        min-height:380px;
+    }
+
+    .hero h1{
+        font-size:29px;
+    }
+
+    main{
+        padding-left:12px;
+        padding-right:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div
+            class="logo"
+            onclick="showHome()"
+            style="cursor:pointer"
+        >
+            Moon<span>Anime</span>
+        </div>
+
+        <div class="nav-links">
+
+            <button onclick="showHome()">
+                Home
+            </button>
+
+            <button onclick="showLibrary()">
+                Anime
+            </button>
+
+            <button onclick="showFavorites()">
+                ❤️ Favorites
+            </button>
+
+            <button onclick="showAdmin()">
+                Admin
+            </button>
+
+        </div>
+
+        <div class="search-box">
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search anime..."
+                oninput="searchAnime(this.value)"
+            >
+
+            <button
+                onclick="searchAnime(
+                    document.getElementById('searchInput').value
+                )"
+            >
+                🔎
+            </button>
+
+        </div>
+
+    </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+    © <span id="year"></span>
+    MoonAnime — Licensed & Authorized Content Only
+</footer>
+
+<div id="modal" class="modal hidden">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <h2 id="modalTitle">
+                Modal
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+
+/* =========================================================
+   MOONANIME
+   SINGLE FILE ANIME MANAGEMENT SYSTEM
+   ========================================================= */
+
+
+/* -----------------------------
+   DATABASE
+----------------------------- */
+
+const STORAGE_KEY = "moonanime_database_v1";
+
+const COMMENTS_KEY =
+    "moonanime_comments_v1";
+
+const FAV_KEY =
+    "moonanime_favorites_v1";
+
+let db = loadDatabase();
+
+let comments =
+    JSON.parse(
+        localStorage.getItem(COMMENTS_KEY) || "{}"
+    );
+
+let favorites =
+    JSON.parse(
+        localStorage.getItem(FAV_KEY) || "[]"
+    );
+
+let currentAnimeId = null;
+
+let currentSeasonId = null;
+
+let currentEpisodeId = null;
+
+
+/* -----------------------------
+   DEFAULT DATABASE
+----------------------------- */
+
+function defaultDatabase(){
+
+    return {
+
+        anime:[
+
+            {
+
+                id:"anime_1",
+
+                title:"Moon Warriors",
+
+                poster:
+                "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80",
+
+                description:
+                "Demo anime entry. Replace this with an anime for which you have valid streaming/distribution rights.",
+
+                genre:[
+                    "Action",
+                    "Fantasy"
+                ],
+
+                year:"2026",
+
+                status:"Ongoing",
+
+                seasons:[
+
+                    {
+
+                        id:"season_1",
+
+                        title:"Season 1",
+
+                        number:1,
+
+                        episodes:[
+
+                            {
+
+                                id:"episode_1",
+
+                                number:1,
+
+                                title:"The Beginning",
+
+                                description:
+                                "Demo episode. Replace the video URL with your authorized video.",
+
+                                video:"",
+
+                                duration:"24 min"
+
+                            }
+
+                        ]
+
+                    }
+
+                ]
+
+            }
+
+        ]
+
+    };
+}
+
+
+function loadDatabase(){
+
+    try{
+
+        const data =
+            localStorage.getItem(
+                STORAGE_KEY
+            );
+
+        if(data){
+
+            return JSON.parse(data);
+
+        }
+
+    }catch(e){
+
+        console.error(e);
+
+    }
+
+    return defaultDatabase();
+}
+
+
+function saveDatabase(){
+
+    localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(db)
+
+    );
+
+    toast("Database saved");
+
+}
+
+
+function saveComments(){
+
+    localStorage.setItem(
+
+        COMMENTS_KEY,
+
+        JSON.stringify(comments)
+
+    );
+
+}
+
+
+function saveFavorites(){
+
+    localStorage.setItem(
+
+        FAV_KEY,
+
+        JSON.stringify(favorites)
+
+    );
+
+}
+
+
+/* -----------------------------
+   HELPERS
+----------------------------- */
+
+function uid(prefix){
+
+    return prefix + "_" +
+        Date.now() + "_" +
+        Math.random()
+            .toString(36)
+            .substring(2,8);
+
+}
+
+
+function escapeHTML(value){
+
+    return String(value ?? "")
+
+        .replace(/&/g,"&amp;")
+
+        .replace(/</g,"&lt;")
+
+        .replace(/>/g,"&gt;")
+
+        .replace(/"/g,"&quot;")
+
+        .replace(/'/g,"&#039;");
+
+}
+
+
+function findAnime(id){
+
+    return db.anime.find(
+        a => a.id === id
+    );
+
+}
+
+
+function findSeason(anime,id){
+
+    return anime?.seasons.find(
+        s => s.id === id
+    );
+
+}
+
+
+function findEpisode(
+    anime,
+    seasonId,
+    episodeId
+){
+
+    const season =
+        findSeason(
+            anime,
+            seasonId
+        );
+
+    return season?.episodes.find(
+        e => e.id === episodeId
+    );
+
+}
+
+
+function toast(message){
+
+    const el =
+        document.getElementById("toast");
+
+    el.textContent = message;
+
+    el.classList.remove("hidden");
+
+    clearTimeout(
+        window.toastTimer
+    );
+
+    window.toastTimer =
+        setTimeout(()=>{
+
+            el.classList.add("hidden");
+
+        },2500);
+
+}
+
+
+/* -----------------------------
+   HOME
+----------------------------- */
+
+function showHome(){
+
+    currentAnimeId = null;
+
+    const latest =
+        db.anime.slice(0,8);
+
+    document.getElementById("app")
+        .innerHTML = `
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Welcome to MoonAnime
+                </h1>
+
+                <p>
+                    Discover anime, seasons and episodes
+                    in one beautiful place.
+                </p>
+
+                <button
+                    class="btn"
+                    onclick="showLibrary()"
+                >
+                    Explore Anime
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <div class="section-title">
+
+            <h2>
+                🔥 Latest Anime
+            </h2>
+
+            <button
+                class="btn secondary"
+                onclick="showLibrary()"
+            >
+                View All
+            </button>
+
+        </div>
+
+
+        <div class="anime-grid">
+
+            ${
+                latest.length
+
+                ? latest
+                    .map(animeCard)
+                    .join("")
+
+                : emptyMessage(
+                    "No anime available."
+                  )
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+function animeCard(anime){
+
+    return `
+
+        <article
+            class="anime-card"
+            onclick="showAnime('${anime.id}')"
+        >
+
+            <img
+
+                class="poster"
+
+                src="${escapeHTML(
+                    anime.poster
+                )}"
+
+                onerror="
+                    this.src='https://via.placeholder.com/600x900/151827/ffffff?text=MoonAnime'
+                "
+
+                alt="${escapeHTML(
+                    anime.title
+                )}"
+
+            >
+
+            <div class="anime-card-body">
+
+                <h3>
+                    ${escapeHTML(
+                        anime.title
+                    )}
+                </h3>
+
+                <div class="meta">
+
+                    ${escapeHTML(
+                        anime.year || "—"
+                    )}
+
+                    •
+
+                    ${anime.seasons.length}
+                    Season(s)
+
+                </div>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+function emptyMessage(text){
+
+    return `
+
+        <div class="empty">
+
+            ${escapeHTML(text)}
+
+        </div>
+
+    `;
+
+}
+
+
+/* -----------------------------
+   LIBRARY
+----------------------------- */
+
+function showLibrary(
+    list = db.anime
+){
+
+    document.getElementById("app")
+        .innerHTML = `
+
+        <div class="section-title">
+
+            <h2>
+                🎌 Anime Library
+            </h2>
+
+            <span class="meta">
+
+                ${list.length}
+                Anime
+
+            </span>
+
+        </div>
+
+
+        <div class="anime-grid">
+
+            ${
+                list.length
+
+                ? list
+                    .map(animeCard)
+                    .join("")
+
+                : emptyMessage(
+                    "Anime not found."
+                  )
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+function searchAnime(value){
+
+    const query =
+        value
+            .trim()
+            .toLowerCase();
+
+    if(!query){
+
+        showLibrary();
+
+        return;
+
+    }
+
+    const result =
+        db.anime.filter(
+            anime =>
+
+                anime.title
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                anime.genre.some(
+                    g =>
+                        g
+                        .toLowerCase()
+                        .includes(query)
+                )
+
+        );
+
+    showLibrary(result);
+
+}
+/* -----------------------------
+   ANIME DETAILS
+----------------------------- */
+
+function showAnime(id){
+
+    const anime =
+        findAnime(id);
+
+    if(!anime){
+
+        toast("Anime not found");
+
+        return;
+
+    }
+
+    currentAnimeId = id;
+
+    const isFav =
+        favorites.includes(id);
+
+    document.getElementById("app")
+        .innerHTML = `
+
+        <button
+
+            class="btn secondary"
+
+            onclick="showLibrary()"
+
+            style="margin-bottom:15px"
+
+        >
+            ← Back
+        </button>
+
+
+        <section class="details">
+
+
+            <div class="details-top">
+
+
+                <img
+
+                    class="details-poster"
+
+                    src="${escapeHTML(
+                        anime.poster
+                    )}"
+
+                    onerror="
+                        this.src='https://via.placeholder.com/600x900/151827/ffffff?text=MoonAnime'
+                    "
+
+                >
+
+
+                <div>
+
+
+                    <h1>
+
+                        ${escapeHTML(
+                            anime.title
+                        )}
+
+                    </h1>
+
+
+                    <div class="meta">
+
+                        ${escapeHTML(
+                            anime.year || "Unknown"
+                        )}
+
+                        •
+
+                        ${escapeHTML(
+                            anime.status || "Unknown"
+                        )}
+
+                    </div>
+
+
+                    <div class="tags">
+
+                        ${
+                            anime.genre
+                                .map(
+                                    g =>
+                                    `<span class="tag">
+                                        ${escapeHTML(g)}
+                                    </span>`
+                                )
+                                .join("")
+                        }
+
+                    </div>
+
+
+                    <p class="description">
+
+                        ${escapeHTML(
+                            anime.description
+                        )}
+
+                    </p>
+
+
+                    <button
+
+                        class="btn"
+
+                        onclick="
+                            toggleFavorite(
+                                '${anime.id}'
+                            )
+                        "
+
+                    >
+
+                        ${
+                            isFav
+                            ? "❤️ Remove Favorite"
+                            : "🤍 Add Favorite"
+                        }
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+            <div class="season-list">
+
+
+                ${
+                    anime.seasons.length
+
+                    ? anime.seasons
+                        .map(seasonHTML)
+                        .join("")
+
+                    : emptyMessage(
+                        "No seasons added yet."
+                      )
+                }
+
+
+            </div>
+
+
+        </section>
+
+    `;
+
+}
+
+
+function seasonHTML(season){
+
+    return `
+
+        <div class="season">
+
+
+            <div
+
+                class="season-header"
+
+                onclick="
+                    toggleSeason(
+                        '${season.id}'
+                    )
+                "
+
+            >
+
+                <strong>
+
+                    📚
+                    ${escapeHTML(
+                        season.title
+                    )}
+
+                </strong>
+
+
+                <span>
+
+                    ${season.episodes.length}
+                    Episodes
+
+                    ▼
+
+                </span>
+
+
+            </div>
+
+
+            <div
+
+                class="episodes"
+
+                id="season_${season.id}"
+
+            >
+
+
+                ${
+                    season.episodes.length
+
+                    ? season.episodes
+                        .map(
+                            ep =>
+                            episodeHTML(
+                                currentAnimeId,
+                                season.id,
+                                ep
+                            )
+                        )
+                        .join("")
+
+                    : emptyMessage(
+                        "No episodes."
+                      )
+                }
+
+
+            </div>
+
+
+        </div>
+
+    `;
+
+}
+
+
+function episodeHTML(
+    animeId,
+    seasonId,
+    episode
+){
+
+    return `
+
+        <div
+
+            class="episode"
+
+            onclick="
+                playEpisode(
+                    '${animeId}',
+                    '${seasonId}',
+                    '${episode.id}'
+                )
+            "
+
+        >
+
+
+            <div class="episode-number">
+
+                Episode
+                ${escapeHTML(
+                    episode.number
+                )}
+
+            </div>
+
+
+            <div class="episode-title">
+
+                ${escapeHTML(
+                    episode.title
+                )}
+
+            </div>
+
+
+            <div class="meta">
+
+                ${escapeHTML(
+                    episode.duration || ""
+                )}
+
+            </div>
+
+
+        </div>
+
+    `;
+
+}
+
+
+function toggleSeason(id){
+
+    const el =
+        document.getElementById(
+            "season_"+id
+        );
+
+    if(el){
+
+        el.classList.toggle(
+            "hidden"
+        );
+
+    }
+
+}
+
+
+/* -----------------------------
+   PLAYER
+----------------------------- */
+
+function playEpisode(
+    animeId,
+    seasonId,
+    episodeId
+){
+
+    const anime =
+        findAnime(animeId);
+
+    const season =
+        findSeason(
+            anime,
+            seasonId
+        );
+
+    const episode =
+        findEpisode(
+            anime,
+            seasonId,
+            episodeId
+        );
+
+
+    if(
+        !anime ||
+        !season ||
+        !episode
+    ){
+
+        toast(
+            "Episode not found"
+        );
+
+        return;
+
+    }
+
+
+    currentAnimeId =
+        animeId;
+
+    currentSeasonId =
+        seasonId;
+
+    currentEpisodeId =
+        episodeId;
+
+
+    const index =
+        season.episodes.findIndex(
+            e =>
+                e.id === episodeId
+        );
+
+
+    const previous =
+        index > 0
+        ? season.episodes[index-1]
+        : null;
+
+
+    const next =
+        index <
+        season.episodes.length - 1
+        ? season.episodes[index+1]
+        : null;
+
+
+    let videoHTML;
+
+
+    if(episode.video){
+
+        videoHTML = `
+
+            <video
+
+                controls
+
+                playsinline
+
+                preload="metadata"
+
+            >
+
+                <source
+
+                    src="${escapeHTML(
+                        episode.video
+                    )}"
+
+                    type="video/mp4"
+
+                >
+
+                Your browser does not support
+                HTML5 video.
+
+            </video>
+
+        `;
+
+    }else{
+
+        videoHTML = `
+
+            <div
+
+                style="
+                    min-height:350px;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    text-align:center;
+                    color:#8e95aa;
+                    padding:30px;
+                "
+
+            >
+
+                <div>
+
+                    <div
+                        style="font-size:50px"
+                    >
+                        🎬
+                    </div>
+
+                    <h3>
+                        No video URL added
+                    </h3>
+
+                    <p
+                        style="margin-top:8px"
+                    >
+                        Add the authorized video
+                        URL from Admin Panel.
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    document.getElementById("app")
+        .innerHTML = `
+
+
+        <button
+
+            class="btn secondary"
+
+            onclick="
+                showAnime(
+                    '${anime.id}'
+                )
+            "
+
+            style="margin-bottom:15px"
+
+        >
+
+            ←
+            ${escapeHTML(
+                anime.title
+            )}
+
+        </button>
+
+
+        <div class="player-box">
+
+
+            ${videoHTML}
+
+
+            <div class="player-info">
+
+
+                <div class="meta">
+
+                    ${escapeHTML(
+                        season.title
+                    )}
+
+                </div>
+
+
+                <h2>
+
+                    Episode
+                    ${escapeHTML(
+                        episode.number
+                    )}
+
+                    —
+
+                    ${escapeHTML(
+                        episode.title
+                    )}
+
+                </h2>
+
+
+                <p class="description">
+
+                    ${escapeHTML(
+                        episode.description || ""
+                    )}
+
+                </p>
+
+
+                <div class="player-nav">
+
+
+                    ${
+                        previous
+
+                        ? `
+
+                            <button
+
+                                class="btn secondary"
+
+                                onclick="
+                                    playEpisode(
+                                        '${anime.id}',
+                                        '${season.id}',
+                                        '${previous.id}'
+                                    )
+                                "
+
+                            >
+
+                                ⏮ Previous
+
+                            </button>
+
+                          `
+
+                        : ""
+                    }
+
+
+                    ${
+                        next
+
+                        ? `
+
+                            <button
+
+                                class="btn"
+
+                                onclick="
+                                    playEpisode(
+                                        '${anime.id}',
+                                        '${season.id}',
+                                        '${next.id}'
+                                    )
+                                "
+
+                            >
+
+                                Next ⏭
+
+                            </button>
+
+                          `
+
+                        : ""
+                    }
+
+
+                    <button
+
+                        class="btn secondary"
+
+                        onclick="
+                            showAnime(
+                                '${anime.id}'
+                            )
+                        "
+
+                    >
+
+                        📚 Episodes
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <section class="comments">
+
+
+            <h2
+                style="margin-bottom:15px"
+            >
+
+                💬 Comments
+
+            </h2>
+
+
+            <div class="comment-form">
+
+
+                <input
+
+                    id="commentInput"
+
+                    placeholder="Write a comment..."
+
+                    maxlength="500"
+
+                >
+
+
+                <button
+
+                    class="btn"
+
+                    onclick="
+                        addComment(
+                            '${anime.id}',
+                            '${season.id}',
+                            '${episode.id}'
+                        )
+                    "
+
+                >
+
+                    Post
+
+                </button>
+
+
+            </div>
+
+
+            <div id="commentList">
+
+                ${renderComments(
+                    anime.id,
+                    season.id,
+                    episode.id
+                )}
+
+            </div>
+
+
+        </section>
+
+    `;
+
+}
+
+
+/* -----------------------------
+   COMMENTS
+----------------------------- */
+
+function commentKey(
+    animeId,
+    seasonId,
+    episodeId
+){
+
+    return animeId +
+        "_" +
+        seasonId +
+        "_" +
+        episodeId;
+
+}
+
+
+function renderComments(
+    animeId,
+    seasonId,
+    episodeId
+){
+
+    const key =
+        commentKey(
+            animeId,
+            seasonId,
+            episodeId
+        );
+
+
+    const list =
+        comments[key] || [];
+
+
+    if(!list.length){
+
+        return emptyMessage(
+            "No comments yet."
+        );
+
+    }
+
+
+    return list.map(
+        c => `
+
+        <div class="comment">
+
+            <strong>
+
+                ${escapeHTML(
+                    c.name
+                )}
+
+            </strong>
+
+
+            <div
+                style="margin-top:6px"
+            >
+
+                ${escapeHTML(
+                    c.text
+                )}
+
+            </div>
+
+
+            <small>
+
+                ${escapeHTML(
+                    c.date
+                )}
+
+            </small>
+
+
+        </div>
+
+    `
+
+    ).join("");
+
+}
+
+
+function addComment(
+    animeId,
+    seasonId,
+    episodeId
+){
+
+    const input =
+        document.getElementById(
+            "commentInput"
+        );
+
+
+    if(
+        !input ||
+        !input.value.trim()
+    ){
+
+        toast(
+            "Write something first"
+        );
+
+        return;
+
+    }
+
+
+    const key =
+        commentKey(
+            animeId,
+            seasonId,
+            episodeId
+        );
+
+
+    if(!comments[key]){
+
+        comments[key] = [];
+
+    }
+
+
+    comments[key].unshift({
+
+        name:"Guest",
+
+        text:
+            input.value.trim(),
+
+        date:
+            new Date()
+                .toLocaleString()
+
+    });
+
+
+    saveComments();
+
+
+    input.value = "";
+
+
+    document.getElementById(
+        "commentList"
+    ).innerHTML =
+
+        renderComments(
+            animeId,
+            seasonId,
+            episodeId
+        );
+
+
+    toast(
+        "Comment posted"
+    );
+
+}
+
+
+/* -----------------------------
+   FAVORITES
+----------------------------- */
+
+function toggleFavorite(id){
+
+    if(
+        favorites.includes(id)
+    ){
+
+        favorites =
+            favorites.filter(
+                x => x !== id
+            );
+
+        toast(
+            "Removed from favorites"
+        );
+
+    }else{
+
+        favorites.push(id);
+
+        toast(
+            "Added to favorites"
+        );
+
+    }
+
+
+    saveFavorites();
+
+    showAnime(id);
+
+}
+
+
+function showFavorites(){
+
+    const list =
+        db.anime.filter(
+            a =>
+                favorites.includes(
+                    a.id
+                )
+        );
+
+
+    document.getElementById("app")
+        .innerHTML = `
+
+        <div class="section-title">
+
+            <h2>
+                ❤️ My Favorites
+            </h2>
+
+        </div>
+
+
+        <div class="anime-grid">
+
+
+            ${
+                list.length
+
+                ? list
+                    .map(animeCard)
+                    .join("")
+
+                : emptyMessage(
+                    "You have no favorite anime yet."
+                  )
+            }
+
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   ADMIN
+   ========================================================= */
+
+
+/* -----------------------------
+   ADMIN LOGIN
+----------------------------- */
+
+function showAdmin(){
+
+    document.getElementById("app")
+        .innerHTML = `
+
+        <div class="login">
+
+
+            <h2>
+                🔐 MoonAnime Admin
+            </h2>
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Username
+                </label>
+
+
+                <input
+
+                    id="adminUser"
+
+                    placeholder="Username"
+
+                >
+
+
+            </div>
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Password
+                </label>
+
+
+                <input
+
+                    id="adminPass"
+
+                    type="password"
+
+                    placeholder="Password"
+
+                >
+
+
+            </div>
+
+
+            <button
+
+                class="btn"
+
+                style="width:100%"
+
+                onclick="adminLogin()"
+
+            >
+
+                Login
+
+            </button>
+
+
+            <p
+
+                class="meta"
+
+                style="margin-top:15px"
+
+            >
+
+                Demo login:
+                admin / admin123
+
+            </p>
+
+
+        </div>
+
+    `;
+
+}
+
+
+function adminLogin(){
+
+    const user =
+        document.getElementById(
+            "adminUser"
+        ).value;
+
+
+    const pass =
+        document.getElementById(
+            "adminPass"
+        ).value;
+
+
+    if(
+        user === "admin" &&
+        pass === "admin123"
+    ){
+
+        sessionStorage.setItem(
+            "moonanime_admin",
+            "true"
+        );
+
+
+        showAdminDashboard();
+
+
+    }else{
+
+        toast(
+            "Invalid login"
+        );
+
+    }
+
+}
+
+
+function isAdmin(){
+
+    return sessionStorage.getItem(
+        "moonanime_admin"
+    ) === "true";
+
+}
+
+
+function adminLogout(){
+
+    sessionStorage.removeItem(
+        "moonanime_admin"
+    );
+
+
+    showHome();
+
+
+    toast(
+        "Logged out"
+    );
+
+}
+/* -----------------------------
+   ADMIN DASHBOARD
+----------------------------- */
+
+function showAdminDashboard(
+    section="dashboard"
+){
+
+    if(!isAdmin()){
+
+        showAdmin();
+
+        return;
+
+    }
+
+
+    document.getElementById("app")
+        .innerHTML = `
+
+
+        <div class="admin-layout">
+
+
+            <aside class="admin-menu">
+
+
+                <button
+                    onclick="
+                        adminSection(
+                            'dashboard'
+                        )
+                    "
+                >
+                    📊 Dashboard
+                </button>
+
+
+                <button
+                    onclick="
+                        adminSection(
+                            'anime'
+                        )
+                    "
+                >
+                    🎌 Manage Anime
+                </button>
+
+
+                <button
+                    onclick="
+                        adminSection(
+                            'addAnime'
+                        )
+                    "
+                >
+                    ➕ Add Anime
+                </button>
+
+
+                <button
+                    onclick="
+                        adminSection(
+                            'addSeason'
+                        )
+                    "
+                >
+                    📚 Add Season
+                </button>
+
+
+                <button
+                    onclick="
+                        adminSection(
+                            'addEpisode'
+                        )
+                    "
+                >
+                    🎬 Add Episode
+                </button>
+
+
+                <button
+                    onclick="
+                        exportDatabase()
+                    "
+                >
+                    💾 Export Backup
+                </button>
+
+
+                <button
+                    onclick="
+                        document
+                        .getElementById(
+                            'importFile'
+                        )
+                        .click()
+                    "
+                >
+                    📥 Import Backup
+                </button>
+
+
+                <input
+
+                    id="importFile"
+
+                    type="file"
+
+                    accept=".json"
+
+                    style="display:none"
+
+                    onchange="
+                        importDatabase(event)
+                    "
+
+                >
+
+
+                <button
+                    onclick="
+                        adminLogout()
+                    "
+                >
+                    🚪 Logout
+                </button>
+
+
+            </aside>
+
+
+            <section
+
+                class="admin-content"
+
+                id="adminContent"
+
+            ></section>
+
+
+        </div>
+
+    `;
+
+
+    adminSection(
+        section
+    );
+
+}
+
+
+function adminSection(section){
+
+    if(!isAdmin()){
+
+        showAdmin();
+
+        return;
+
+    }
+
+
+    const box =
+        document.getElementById(
+            "adminContent"
+        );
+
+
+    if(
+        section === "dashboard"
+    ){
+
+        adminDashboard(box);
+
+    }
+
+
+    if(
+        section === "anime"
+    ){
+
+        adminAnime(box);
+
+    }
+
+
+    if(
+        section === "addAnime"
+    ){
+
+        adminAddAnime(box);
+
+    }
+
+
+    if(
+        section === "addSeason"
+    ){
+
+        adminAddSeason(box);
+
+    }
+
+
+    if(
+        section === "addEpisode"
+    ){
+
+        adminAddEpisode(box);
+
+    }
+
+}
+
+
+/* -----------------------------
+   DASHBOARD
+----------------------------- */
+
+function adminDashboard(box){
+
+    let seasons = 0;
+
+    let episodes = 0;
+
+
+    db.anime.forEach(
+        a => {
+
+            seasons +=
+                a.seasons.length;
+
+
+            a.seasons.forEach(
+                s => {
+
+                    episodes +=
+                        s.episodes.length;
+
+                }
+            );
+
+        }
+    );
+
+
+    box.innerHTML = `
+
+        <h2>
+            📊 Dashboard
+        </h2>
+
+
+        <div
+
+            class="anime-grid"
+
+            style="margin-top:20px"
+
+        >
+
+
+            <div class="details">
+
+                <h2>
+                    ${db.anime.length}
+                </h2>
+
+                <div class="meta">
+                    Anime
+                </div>
+
+            </div>
+
+
+            <div class="details">
+
+                <h2>
+                    ${seasons}
+                </h2>
+
+                <div class="meta">
+                    Seasons
+                </div>
+
+            </div>
+
+
+            <div class="details">
+
+                <h2>
+                    ${episodes}
+                </h2>
+
+                <div class="meta">
+                    Episodes
+                </div>
+
+            </div>
+
+
+            <div class="details">
+
+                <h2>
+                    ${favorites.length}
+                </h2>
+
+                <div class="meta">
+                    Favorites
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div
+
+            class="details"
+
+            style="margin-top:20px"
+
+        >
+
+
+            <h3>
+                Content Reminder
+            </h3>
+
+
+            <p class="description">
+
+                Only upload content that you created,
+                own, have licensed, or are legally
+                authorized to distribute.
+
+            </p>
+
+
+        </div>
+
+    `;
+
+}
+
+
+/* -----------------------------
+   MANAGE ANIME
+----------------------------- */
+
+function adminAnime(box){
+
+    box.innerHTML = `
+
+
+        <div class="section-title">
+
+
+            <h2>
+                🎌 Manage Anime
+            </h2>
+
+
+            <button
+
+                class="btn"
+
+                onclick="
+                    adminSection(
+                        'addAnime'
+                    )
+                "
+
+            >
+
+                + Add Anime
+
+            </button>
+
+
+        </div>
+
+
+        <div class="table-wrap">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Anime
+                        </th>
+
+                        <th>
+                            Year
+                        </th>
+
+                        <th>
+                            Seasons
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    ${
+                        db.anime
+                            .map(
+                                a => `
+
+                            <tr>
+
+
+                                <td>
+
+                                    ${escapeHTML(
+                                        a.title
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${escapeHTML(
+                                        a.year || "-"
+                                    )}
+
+                                </td>
+
+
+                                <td>
+
+                                    ${a.seasons.length}
+
+                                </td>
+
+
+                                <td>
+
+
+                                    <div
+                                        class="actions"
+                                    >
+
+
+                                        <button
+
+                                            onclick="
+                                                editAnime(
+                                                    '${a.id}'
+                                                )
+                                            "
+
+                                        >
+                                            Edit
+                                        </button>
+
+
+                                        <button
+
+                                            onclick="
+                                                manageAnime(
+                                                    '${a.id}'
+                                                )
+                                            "
+
+                                        >
+                                            Seasons
+                                        </button>
+
+
+                                        <button
+
+                                            class="delete"
+
+                                            onclick="
+                                                deleteAnime(
+                                                    '${a.id}'
+                                                )
+                                            "
+
+                                        >
+                                            Delete
+                                        </button>
+
+
+                                    </div>
+
+
+                                </td>
+
+
+                            </tr>
+
+                        `
+                            )
+                            .join("")
+                    }
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+    `;
+
+}
+
+
+/* -----------------------------
+   ADD / EDIT ANIME
+----------------------------- */
+
+function adminAddAnime(
+    box,
+    editId=null
+){
+
+    let anime =
+        editId
+        ? findAnime(editId)
+        : null;
+
+
+    box.innerHTML = `
+
+
+        <h2>
+
+            ${
+                anime
+                ? "✏️ Edit Anime"
+                : "➕ Add Anime"
+            }
+
+        </h2>
+
+
+        <form
+
+            onsubmit="
+                saveAnime(
+                    event,
+                    '${editId || ""}'
+                )
+            "
+
+            style="margin-top:20px"
+
+        >
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+
+                    <label>
+                        Anime Name *
+                    </label>
+
+
+                    <input
+
+                        id="animeTitle"
+
+                        required
+
+                        value="${escapeHTML(
+                            anime?.title || ""
+                        )}"
+
+                        placeholder="Example: Moon Warriors"
+
+                    >
+
+
+                </div>
+
+
+                <div class="form-group">
+
+
+                    <label>
+                        Release Year
+                    </label>
+
+
+                    <input
+
+                        id="animeYear"
+
+                        value="${escapeHTML(
+                            anime?.year || ""
+                        )}"
+
+                        placeholder="2026"
+
+                    >
+
+
+                </div>
+
+
+                <div class="form-group">
+
+
+                    <label>
+                        Status
+                    </label>
+
+
+                    <select
+                        id="animeStatus"
+                    >
+
+
+                        <option
+                            ${
+                                anime?.status ===
+                                "Ongoing"
+                                ? "selected"
+                                : ""
+                            }
+                        >
+                            Ongoing
+                        </option>
+
+
+                        <option
+                            ${
+                                anime?.status ===
+                                "Completed"
+                                ? "selected"
+                                : ""
+                            }
+                        >
+                            Completed
+                        </option>
+
+
+                        <option
+                            ${
+                                anime?.status ===
+                                "Upcoming"
+                                ? "selected"
+                                : ""
+                            }
+                        >
+                            Upcoming
+                        </option>
+
+
+                    </select>
+
+
+                </div>
+
+
+                <div class="form-group">
+
+
+                    <label>
+                        Genres
+                    </label>
+
+
+                    <input
+
+                        id="animeGenre"
+
+                        value="${escapeHTML(
+                            anime?.genre?.join(", ") || ""
+                        )}"
+
+                        placeholder="
+                            Action, Fantasy, Adventure
+                        "
+
+                    >
+
+
+                </div>
+
+
+                <div class="form-group full">
+
+
+                    <label>
+                        Poster URL *
+                    </label>
+
+
+                    <input
+
+                        id="animePoster"
+
+                        required
+
+                        value="${escapeHTML(
+                            anime?.poster || ""
+                        )}"
+
+                        placeholder="
+                            https://example.com/poster.jpg
+                        "
+
+                    >
+
+
+                </div>
+
+
+                <div class="form-group full">
+
+
+                    <label>
+                        Description
+                    </label>
+
+
+                    <textarea
+                        id="animeDescription"
+                        placeholder="
+                            Anime description...
+                        "
+                    >${escapeHTML(
+                        anime?.description || ""
+                    )}</textarea>
+
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="btn"
+                type="submit"
+            >
+
+                ${
+                    anime
+                    ? "Save Changes"
+                    : "Create Anime"
+                }
+
+            </button>
+
+
+            <button
+
+                type="button"
+
+                class="btn secondary"
+
+                onclick="
+                    adminSection(
+                        'anime'
+                    )
+                "
+
+            >
+
+                Cancel
+
+            </button>
+
+
+        </form>
+
+    `;
+
+}
+
+
+function saveAnime(
+    event,
+    editId
+){
+
+    event.preventDefault();
+
+
+    const title =
+        document.getElementById(
+            "animeTitle"
+        ).value.trim();
+
+
+    const year =
+        document.getElementById(
+            "animeYear"
+        ).value.trim();
+
+
+    const status =
+        document.getElementById(
+            "animeStatus"
+        ).value;
+
+
+    const genre =
+        document.getElementById(
+            "animeGenre"
+        ).value
+
+        .split(",")
+
+        .map(
+            x =>
+                x.trim()
+        )
+
+        .filter(
+            Boolean
+        );
+
+
+    const poster =
+        document.getElementById(
+            "animePoster"
+        ).value.trim();
+
+
+    const description =
+        document.getElementById(
+            "animeDescription"
+        ).value.trim();
+
+
+    if(editId){
+
+        const anime =
+            findAnime(editId);
+
+
+        anime.title =
+            title;
+
+        anime.year =
+            year;
+
+        anime.status =
+            status;
+
+        anime.genre =
+            genre;
+
+        anime.poster =
+            poster;
+
+        anime.description =
+            description;
+
+
+        toast(
+            "Anime updated"
+        );
+
+
+    }else{
+
+
+        db.anime.unshift({
+
+            id:
+                uid("anime"),
+
+            title,
+
+            poster,
+
+            description,
+
+            genre,
+
+            year,
+
+            status,
+
+            seasons:[]
+
+        });
+
+
+        toast(
+            "Anime created"
+        );
+
+    }
+
+
+    saveDatabase();
+
+
+    adminSection(
+        "anime"
+    );
+
+}
+
+
+/* -----------------------------
+   EDIT ANIME
+----------------------------- */
+
+function editAnime(id){
+
+    adminAddAnime(
+
+        document.getElementById(
+            "adminContent"
+        ),
+
+        id
+
+    );
+
+}
+
+
+/* -----------------------------
+   DELETE ANIME
+----------------------------- */
+
+function deleteAnime(id){
+
+    const anime =
+        findAnime(id);
+
+
+    if(!anime){
+
+        return;
+
+    }
+
+
+    if(
+        !confirm(
+            `Delete "${anime.title}" and all its seasons/episodes?`
+        )
+    ){
+
+        return;
+
+    }
+
+
+    db.anime =
+        db.anime.filter(
+            a =>
+                a.id !== id
+        );
+
+
+    favorites =
+        favorites.filter(
+            x =>
+                x !== id
+        );
+
+
+    saveFavorites();
+
+    saveDatabase();
+
+
+    adminSection(
+        "anime"
+    );
+
+
+    toast(
+        "Anime deleted"
+    );
+
+}
+/* -----------------------------
+   MANAGE ANIME / SEASONS
+----------------------------- */
+
+function manageAnime(
+    animeId
+){
+
+    const anime =
+        findAnime(animeId);
+
+
+    if(!anime){
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "adminContent"
+    ).innerHTML = `
+
+
+        <div class="section-title">
+
+
+            <div>
+
+
+                <h2>
+
+                    ${escapeHTML(
+                        anime.title
+                    )}
+
+                </h2>
+
+
+                <div class="meta">
+
+                    Seasons & Episodes
+
+                </div>
+
+
+            </div>
+
+
+            <button
+
+                class="btn"
+
+                onclick="
+                    adminSection(
+                        'addSeason'
+                    )
+                "
+
+            >
+
+                + Add Season
+
+            </button>
+
+
+        </div>
+
+
+        ${
+            anime.seasons.length
+
+            ?
+
+            anime.seasons
+                .map(
+                    s => `
+
+
+                <div
+
+                    class="details"
+
+                    style="margin-top:15px"
+
+                >
+
+
+                    <div class="section-title">
+
+
+                        <div>
+
+
+                            <h3>
+
+                                📚
+                                ${escapeHTML(
+                                    s.title
+                                )}
+
+                            </h3>
+
+
+                            <div class="meta">
+
+                                ${s.episodes.length}
+                                Episodes
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="actions">
+
+
+                            <button
+
+                                onclick="
+                                    editSeason(
+                                        '${anime.id}',
+                                        '${s.id}'
+                                    )
+                                "
+
+                            >
+
+                                Edit
+
+                            </button>
+
+
+                            <button
+
+                                class="delete"
+
+                                onclick="
+                                    deleteSeason(
+                                        '${anime.id}',
+                                        '${s.id}'
+                                    )
+                                "
+
+                            >
+
+                                Delete
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="episodes">
+
+
+                        ${
+                            s.episodes.length
+
+                            ?
+
+                            s.episodes
+                                .map(
+                                    ep => `
+
+
+                                <div
+                                    class="episode"
+                                >
+
+
+                                    <div
+                                        class="episode-number"
+                                    >
+
+                                        Episode
+                                        ${escapeHTML(
+                                            ep.number
+                                        )}
+
+                                    </div>
+
+
+                                    <div
+                                        class="episode-title"
+                                    >
+
+                                        ${escapeHTML(
+                                            ep.title
+                                        )}
+
+                                    </div>
+
+
+                                    <div
+
+                                        class="actions"
+
+                                        style="
+                                            margin-top:10px
+                                        "
+
+                                    >
+
+
+                                        <button
+
+                                            onclick="
+                                                editEpisode(
+                                                    '${anime.id}',
+                                                    '${s.id}',
+                                                    '${ep.id}'
+                                                )
+                                            "
+
+                                        >
+
+                                            Edit
+
+                                        </button>
+
+
+                                        <button
+
+                                            class="delete"
+
+                                            onclick="
+                                                deleteEpisode(
+                                                    '${anime.id}',
+                                                    '${s.id}',
+                                                    '${ep.id}'
+                                                )
+                                            "
+
+                                        >
+
+                                            Delete
+
+                                        </button>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            `
+                                )
+                                .join("")
+
+                            :
+
+                            emptyMessage(
+                                "No episodes."
+                            )
+                        }
+
+
+                    </div>
+
+
+                </div>
+
+
+            `
+                )
+                .join("")
+
+            :
+
+            emptyMessage(
+                "No seasons added."
+            )
+        }
+
+
+    `;
+
+}
+
+
+/* -----------------------------
+   ADD SEASON
+----------------------------- */
+
+function adminAddSeason(
+    box
+){
+
+    const options =
+        db.anime
+            .map(
+                a => `
+
+        <option value="${a.id}">
+
+            ${escapeHTML(
+                a.title
+            )}
+
+        </option>
+
+    `
+            )
+            .join("");
+
+
+    box.innerHTML = `
+
+
+        <h2>
+            📚 Add Season
+        </h2>
+
+
+        <form
+
+            onsubmit="
+                saveSeason(event)
+            "
+
+            style="margin-top:20px"
+
+        >
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Select Anime *
+                </label>
+
+
+                <select
+
+                    id="seasonAnime"
+
+                    required
+
+                >
+
+                    ${options}
+
+                </select>
+
+
+            </div>
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Season Number *
+                </label>
+
+
+                <input
+
+                    id="seasonNumber"
+
+                    type="number"
+
+                    min="1"
+
+                    value="1"
+
+                    required
+
+                >
+
+
+            </div>
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Season Title *
+                </label>
+
+
+                <input
+
+                    id="seasonTitle"
+
+                    required
+
+                    placeholder="Season 1"
+
+                >
+
+
+            </div>
+
+
+            <button
+
+                class="btn"
+
+                type="submit"
+
+            >
+
+                Create Season
+
+            </button>
+
+
+        </form>
+
+    `;
+
+}
+
+
+function saveSeason(
+    event
+){
+
+    event.preventDefault();
+
+
+    const animeId =
+        document.getElementById(
+            "seasonAnime"
+        ).value;
+
+
+    const anime =
+        findAnime(animeId);
+
+
+    if(!anime){
+
+        return;
+
+    }
+
+
+    const number =
+        Number(
+            document.getElementById(
+                "seasonNumber"
+            ).value
+        );
+
+
+    const title =
+        document.getElementById(
+            "seasonTitle"
+        ).value.trim();
+
+
+    anime.seasons.push({
+
+        id:
+            uid("season"),
+
+        title,
+
+        number,
+
+        episodes:[]
+
+    });
+
+
+    anime.seasons.sort(
+        (a,b) =>
+            a.number - b.number
+    );
+
+
+    saveDatabase();
+
+
+    manageAnime(
+        anime.id
+    );
+
+
+    toast(
+        "Season added"
+    );
+
+}
+
+
+/* -----------------------------
+   EDIT SEASON
+----------------------------- */
+
+function editSeason(
+    animeId,
+    seasonId
+){
+
+    const anime =
+        findAnime(
+            animeId
+        );
+
+
+    const season =
+        findSeason(
+            anime,
+            seasonId
+        );
+
+
+    if(!season){
+
+        return;
+
+    }
+
+
+    openModal(
+
+        "Edit Season",
+
+        `
+
+        <div class="form-group">
+
+
+            <label>
+                Season Title
+            </label>
+
+
+            <input
+
+                id="editSeasonTitle"
+
+                value="${escapeHTML(
+                    season.title
+                )}"
+
+            >
+
+
+        </div>
+
+
+        <div class="form-group">
+
+
+            <label>
+                Season Number
+            </label>
+
+
+            <input
+
+                id="editSeasonNumber"
+
+                type="number"
+
+                value="${season.number}"
+
+            >
+
+
+        </div>
+
+
+        <button
+
+            class="btn"
+
+            onclick="
+                saveEditedSeason(
+                    '${animeId}',
+                    '${seasonId}'
+                )
+            "
+
+        >
+
+            Save
+
+        </button>
+
+        `
+
+    );
+
+}
+
+
+function saveEditedSeason(
+    animeId,
+    seasonId
+){
+
+    const anime =
+        findAnime(
+            animeId
+        );
+
+
+    const season =
+        findSeason(
+            anime,
+            seasonId
+        );
+
+
+    season.title =
+        document.getElementById(
+            "editSeasonTitle"
+        ).value.trim();
+
+
+    season.number =
+        Number(
+            document.getElementById(
+                "editSeasonNumber"
+            ).value
+        );
+
+
+    anime.seasons.sort(
+        (a,b) =>
+            a.number - b.number
+    );
+
+
+    saveDatabase();
+
+
+    closeModal();
+
+
+    manageAnime(
+        animeId
+    );
+
+
+    toast(
+        "Season updated"
+    );
+
+}
+
+
+/* -----------------------------
+   DELETE SEASON
+----------------------------- */
+
+function deleteSeason(
+    animeId,
+    seasonId
+){
+
+    const anime =
+        findAnime(
+            animeId
+        );
+
+
+    if(
+        !confirm(
+            "Delete this season and all episodes?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    anime.seasons =
+        anime.seasons.filter(
+            s =>
+                s.id !== seasonId
+        );
+
+
+    saveDatabase();
+
+
+    manageAnime(
+        animeId
+    );
+
+
+    toast(
+        "Season deleted"
+    );
+
+}
+
+
+/* -----------------------------
+   ADD EPISODE
+----------------------------- */
+
+function adminAddEpisode(
+    box
+){
+
+    if(!db.anime.length){
+
+        box.innerHTML =
+            emptyMessage(
+                "Create an anime first."
+            );
+
+        return;
+
+    }
+
+
+    box.innerHTML = `
+
+
+        <h2>
+            🎬 Add Episode
+        </h2>
+
+
+        <form
+
+            onsubmit="
+                saveEpisode(event)
+            "
+
+            style="margin-top:20px"
+
+        >
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Anime *
+                </label>
+
+
+                <select
+
+                    id="episodeAnime"
+
+                    onchange="
+                        updateSeasonOptions()
+                    "
+
+                    required
+
+                >
+
+
+                    ${
+                        db.anime
+                            .map(
+                                a => `
+
+                            <option
+                                value="${a.id}"
+                            >
+
+                                ${escapeHTML(
+                                    a.title
+                                )}
+
+                            </option>
+
+                        `
+                            )
+                            .join("")
+                    }
+
+
+                </select>
+
+
+            </div>
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Season *
+                </label>
+
+
+                <select
+
+                    id="episodeSeason"
+
+                    required
+
+                ></select>
+
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+
+                    <label>
+                        Episode Number *
+                    </label>
+
+
+                    <input
+
+                        id="episodeNumber"
+
+                        type="number"
+
+                        min="1"
+
+                        value="1"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+                <div class="form-group">
+
+
+                    <label>
+                        Duration
+                    </label>
+
+
+                    <input
+
+                        id="episodeDuration"
+
+                        placeholder="24 min"
+
+                    >
+
+
+                </div>
+
+
+                <div class="form-group full">
+
+
+                    <label>
+                        Episode Title *
+                    </label>
+
+
+                    <input
+
+                        id="episodeTitle"
+
+                        required
+
+                        placeholder="The Beginning"
+
+                    >
+
+
+                </div>
+
+
+                <div class="form-group full">
+
+
+                    <label>
+                        Authorized Video URL
+                    </label>
+
+
+                    <input
+
+                        id="episodeVideo"
+
+                        placeholder="
+                            https://your-domain.com/video.mp4
+                        "
+
+                    >
+
+
+                    <div
+
+                        class="meta"
+
+                        style="
+                            margin-top:6px
+                        "
+
+                    >
+
+                        Use a video URL that you are
+                        legally authorized to stream.
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-group full">
+
+
+                    <label>
+                        Episode Description
+                    </label>
+
+
+                    <textarea
+
+                        id="episodeDescription"
+
+                    ></textarea>
+
+
+                </div>
+
+
+            </div>
+
+
+            <button
+
+                class="btn"
+
+                type="submit"
+
+            >
+
+                Publish Episode
+
+            </button>
+
+
+        </form>
+
+    `;
+
+
+    updateSeasonOptions();
+
+}
+
+
+function updateSeasonOptions(){
+
+    const animeId =
+        document.getElementById(
+            "episodeAnime"
+        ).value;
+
+
+    const select =
+        document.getElementById(
+            "episodeSeason"
+        );
+
+
+    const anime =
+        findAnime(
+            animeId
+        );
+
+
+    if(!anime){
+
+        select.innerHTML =
+            "";
+
+        return;
+
+    }
+
+
+    select.innerHTML =
+        anime.seasons
+            .map(
+                s => `
+
+            <option
+                value="${s.id}"
+            >
+
+                ${escapeHTML(
+                    s.title
+                )}
+
+            </option>
+
+        `
+            )
+            .join("");
+
+}
+
+function saveEpisode(
+    event
+){
+
+    event.preventDefault();
+
+
+    const animeId =
+        document.getElementById(
+            "episodeAnime"
+        ).value;
+
+
+    const seasonId =
+        document.getElementById(
+            "episodeSeason"
+        ).value;
+
+
+    const anime =
+        findAnime(
+            animeId
+        );
+
+
+    const season =
+        findSeason(
+            anime,
+            seasonId
+        );
+
+
+    if(!season){
+
+        toast(
+            "Create a season first"
+        );
+
+        return;
+
+    }
+
+
+    const episode = {
+
+        id:
+            uid("episode"),
+
+        number:
+            Number(
+                document.getElementById(
+                    "episodeNumber"
+                ).value
+            ),
+
+        title:
+            document.getElementById(
+                "episodeTitle"
+            ).value.trim(),
+
+        duration:
+            document.getElementById(
+                "episodeDuration"
+            ).value.trim(),
+
+        video:
+            document.getElementById(
+                "episodeVideo"
+            ).value.trim(),
+
+        description:
+            document.getElementById(
+                "episodeDescription"
+            ).value.trim()
+
+    };
+
+
+    season.episodes.push(
+        episode
+    );
+
+
+    season.episodes.sort(
+        (a,b) =>
+            a.number - b.number
+    );
+
+
+    saveDatabase();
+
+
+    toast(
+        "Episode published"
+    );
+
+
+    adminSection(
+        "addEpisode"
+    );
+
+}
+
+
+/* -----------------------------
+   EDIT EPISODE
+----------------------------- */
+
+function editEpisode(
+    animeId,
+    seasonId,
+    episodeId
+){
+
+    const anime =
+        findAnime(
+            animeId
+        );
+
+
+    const season =
+        findSeason(
+            anime,
+            seasonId
+        );
+
+
+    const episode =
+        findEpisode(
+            anime,
+            seasonId,
+            episodeId
+        );
+
+
+    if(!episode){
+
+        return;
+
+    }
+
+
+    openModal(
+
+        "Edit Episode",
+
+        `
+
+        <div class="form-group">
+
+
+            <label>
+                Episode Number
+            </label>
+
+
+            <input
+
+                id="editEpNumber"
+
+                type="number"
+
+                value="${episode.number}"
+
+            >
+
+
+        </div>
+
+
+        <div class="form-group">
+
+
+            <label>
+                Episode Title
+            </label>
+
+
+            <input
+
+                id="editEpTitle"
+
+                value="${escapeHTML(
+                    episode.title
+                )}"
+
+            >
+
+
+        </div>
+
+
+        <div class="form-group">
+
+
+            <label>
+                Duration
+            </label>
+
+
+            <input
+
+                id="editEpDuration"
+
+                value="${escapeHTML(
+                    episode.duration || ""
+                )}"
+
+            >
+
+
+        </div>
+
+
+        <div class="form-group">
+
+
+            <label>
+                Authorized Video URL
+            </label>
+
+
+            <input
+
+                id="editEpVideo"
+
+                value="${escapeHTML(
+                    episode.video || ""
+                )}"
+
+            >
+
+
+        </div>
+
+
+        <div class="form-group">
+
+
+            <label>
+                Description
+            </label>
+
+
+            <textarea
+                id="editEpDescription"
+            >${escapeHTML(
+                episode.description || ""
+            )}</textarea>
+
+
+        </div>
+
+
+        <button
+
+            class="btn"
+
+            onclick="
+                saveEditedEpisode(
+                    '${animeId}',
+                    '${seasonId}',
+                    '${episodeId}'
+                )
+            "
+
+        >
+
+            Save Changes
+
+        </button>
+
+        `
+
+    );
+
+}
+
+
+function saveEditedEpisode(
+    animeId,
+    seasonId,
+    episodeId
+){
+
+    const anime =
+        findAnime(
+            animeId
+        );
+
+
+    const episode =
+        findEpisode(
+            anime,
+            seasonId,
+            episodeId
+        );
+
+
+    episode.number =
+        Number(
+            document.getElementById(
+                "editEpNumber"
+            ).value
+        );
+
+
+    episode.title =
+        document.getElementById(
+            "editEpTitle"
+        ).value.trim();
+
+
+    episode.duration =
+        document.getElementById(
+            "editEpDuration"
+        ).value.trim();
+
+
+    episode.video =
+        document.getElementById(
+            "editEpVideo"
+        ).value.trim();
+
+
+    episode.description =
+        document.getElementById(
+            "editEpDescription"
+        ).value.trim();
+
+
+    const season =
+        findSeason(
+            anime,
+            seasonId
+        );
+
+
+    season.episodes.sort(
+        (a,b) =>
+            a.number - b.number
+    );
+
+
+    saveDatabase();
+
+
+    closeModal();
+
+
+    manageAnime(
+        animeId
+    );
+
+
+    toast(
+        "Episode updated"
+    );
+
+}
+
+
+/* -----------------------------
+   DELETE EPISODE
+----------------------------- */
+
+function deleteEpisode(
+    animeId,
+    seasonId,
+    episodeId
+){
+
+    const anime =
+        findAnime(
+            animeId
+        );
+
+
+    const season =
+        findSeason(
+            anime,
+            seasonId
+        );
+
+
+    if(
+        !confirm(
+            "Delete this episode?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    season.episodes =
+        season.episodes.filter(
+            e =>
+                e.id !== episodeId
+        );
+
+
+    saveDatabase();
+
+
+    manageAnime(
+        animeId
+    );
+
+
+    toast(
+        "Episode deleted"
+    );
+
+}
+
+
+/* -----------------------------
+   MODAL
+----------------------------- */
+
+function openModal(
+    title,
+    body
+){
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        title;
+
+
+    document.getElementById(
+        "modalBody"
+    ).innerHTML =
+        body;
+
+
+    document.getElementById(
+        "modal"
+    ).classList.remove(
+        "hidden"
+    );
+
+}
+
+
+function closeModal(){
+
+    document.getElementById(
+        "modal"
+    ).classList.add(
+        "hidden"
+    );
+
+}
+
+
+/* -----------------------------
+   EXPORT DATABASE
+----------------------------- */
+
+function exportDatabase(){
+
+    const data =
+        JSON.stringify(
+            db,
+            null,
+            2
+        );
+
+
+    const blob =
+        new Blob(
+
+            [data],
+
+            {
+                type:
+                    "application/json"
+            }
+
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const a =
+        document.createElement(
+            "a"
+        );
+
+
+    a.href =
+        url;
+
+
+    a.download =
+        "moonanime-backup.json";
+
+
+    a.click();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+
+
+    toast(
+        "Backup exported"
+    );
+
+}
+
+
+/* -----------------------------
+   IMPORT DATABASE
+----------------------------- */
+
+function importDatabase(
+    event
+){
+
+    const file =
+        event.target.files[0];
+
+
+    if(!file){
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(e){
+
+            try{
+
+                const imported =
+                    JSON.parse(
+                        e.target.result
+                    );
+
+
+                if(
+                    !imported ||
+                    !Array.isArray(
+                        imported.anime
+                    )
+                ){
+
+                    throw new Error(
+                        "Invalid database"
+                    );
+
+                }
+
+
+                db =
+                    imported;
+
+
+                saveDatabase();
+
+
+                showAdminDashboard();
+
+
+                toast(
+                    "Backup imported"
+                );
+
+
+            }catch(error){
+
+                alert(
+                    "Invalid MoonAnime JSON backup."
+                );
+
+            }
+
+        };
+
+
+    reader.readAsText(
+        file
+    );
+
+}
+
+
+/* -----------------------------
+   INIT
+----------------------------- */
+
+document.getElementById(
+    "year"
+).textContent =
+    new Date().getFullYear();
+
+
+showHome();
+
+
+</script>
+
+</body>
+</html>
